@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Horizons — Travel Agency</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --sky: #0a1628;
+      --ocean: #0e3a6e;
+      --aqua: #00b4d8;
+      --sand: #f4e4c1;
+      --white: #f8fafc;
+      --accent: #ff6b35;
+      --muted: #94a3b8;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Nunito Sans', sans-serif; background: var(--white); color: var(--sky); }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background: rgba(10, 22, 40, 0.92) !important;
+      backdrop-filter: blur(12px);
+      padding: 1.1rem 0;
+      border-bottom: 1px solid rgba(0,180,216,0.15);
+    }
+    .navbar-brand {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.6rem;
+      color: var(--white) !important;
+      letter-spacing: -0.02em;
+    }
+    .navbar-brand span { color: var(--aqua); }
+    .navbar-nav .nav-link {
+      color: rgba(248,250,252,0.75) !important;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      margin-left: 1.2rem;
+      transition: color 0.3s;
+    }
+    .navbar-nav .nav-link:hover { color: var(--aqua) !important; }
+    .navbar-toggler { border-color: var(--aqua); }
+    .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%2300b4d8' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e"); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, rgba(10,22,40,0.82) 0%, rgba(14,58,110,0.65) 100%),
+        url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      padding: 8rem 0 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 100px;
+      background: linear-gradient(transparent, var(--white));
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(0,180,216,0.15);
+      border: 1px solid rgba(0,180,216,0.35);
+      color: var(--aqua);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 0.45em 1.1em;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.7s ease both;
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.8rem, 7vw, 5.8rem);
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: 1rem;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+    .hero h1 span { color: var(--aqua); }
+    .hero .lead {
+      color: rgba(248,250,252,0.72);
+      font-size: 1.1rem;
+      font-weight: 300;
+      max-width: 520px;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.9s 0.2s ease both;
+    }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+    .btn-horizon {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 1rem 2.2rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      transition: transform 0.2s, box-shadow 0.3s;
+      box-shadow: 0 8px 30px rgba(255,107,53,0.4);
+      animation: fadeUp 1s 0.3s ease both;
+    }
+    .btn-horizon:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(255,107,53,0.5); color: #fff; }
+    .btn-outline-horizon {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.4);
+      border-radius: 50px;
+      padding: 1rem 2rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-left: 0.8rem;
+      transition: border-color 0.3s, color 0.3s;
+      animation: fadeUp 1s 0.35s ease both;
+    }
+    .btn-outline-horizon:hover { border-color: var(--aqua); color: var(--aqua); }
+
+    /* ── SECTION CHROME ── */
+    .section-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--aqua);
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+      color: var(--sky);
+      margin-bottom: 0.8rem;
+      line-height: 1.15;
+    }
+    .section-sub { color: var(--muted); font-size: 0.95rem; max-width: 500px; line-height: 1.8; }
+
+    /* ── DESTINATIONS ── */
+    #destinations { padding: 6rem 0; }
+    .dest-card {
+      border: none;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.09);
+      transition: transform 0.35s, box-shadow 0.35s;
+      height: 100%;
+    }
+    .dest-card:hover { transform: translateY(-8px); box-shadow: 0 16px 48px rgba(0,0,0,0.14); }
+    .dest-card-img-wrap { position: relative; overflow: hidden; }
+    .dest-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .dest-card:hover img { transform: scale(1.08); }
+    .dest-country {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      background: rgba(10,22,40,0.75);
+      backdrop-filter: blur(6px);
+      color: var(--white);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.35em 0.8em;
+      border-radius: 50px;
+    }
+    .dest-card .card-body { padding: 1.5rem; }
+    .dest-card .card-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.2rem; margin-bottom: 0.4rem; }
+    .dest-card .card-text { color: var(--muted); font-size: 0.875rem; line-height: 1.7; }
+    .btn-learn {
+      margin-top: 1.2rem;
+      color: var(--aqua);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: gap 0.2s;
+    }
+    .btn-learn:hover { gap: 0.7rem; color: var(--ocean); }
+
+    /* ── TOURS ── */
+    #tours { padding: 6rem 0; background: #eef4fb; }
+    .accordion-item {
+      border: none;
+      background: #fff;
+      border-radius: 12px !important;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      overflow: hidden;
+    }
+    .accordion-button {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--sky);
+      background: #fff;
+      padding: 1.4rem 1.6rem;
+      border-radius: 12px !important;
+    }
+    .accordion-button:not(.collapsed) {
+      color: var(--ocean);
+      background: #fff;
+      box-shadow: none;
+    }
+    .accordion-button::after {
+      filter: invert(40%) sepia(70%) saturate(500%) hue-rotate(180deg);
+    }
+    .accordion-body {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.8;
+      padding: 0.5rem 1.6rem 1.4rem;
+    }
+    .tour-meta { display: flex; gap: 1.5rem; margin-top: 0.8rem; flex-wrap: wrap; }
+    .tour-meta span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--sky);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .tour-meta span i { color: var(--aqua); }
+    .view-details {
+      display: inline-block;
+      margin-top: 1rem;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-decoration: none;
+    }
+    .view-details:hover { color: var(--ocean); }
+
+    /* ── CONTACT ── */
+    #contact { padding: 6rem 0; }
+    .contact-box {
+      background: var(--sky);
+      border-radius: 20px;
+      padding: 3.5rem;
+      color: var(--white);
+    }
+    .contact-box .section-title { color: var(--white); }
+    .contact-box .section-tag { color: var(--aqua); }
+    .contact-box .form-label { color: rgba(248,250,252,0.6); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .contact-box .form-control, .contact-box .form-select {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--white);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      font-size: 0.9rem;
+    }
+    .contact-box .form-control:focus, .contact-box .form-select:focus {
+      border-color: var(--aqua);
+      box-shadow: 0 0 0 3px rgba(0,180,216,0.2);
+      background: rgba(255,255,255,0.09);
+      color: var(--white);
+    }
+    .contact-box .form-control::placeholder { color: rgba(255,255,255,0.3); }
+    .contact-box .form-select option { background: var(--sky); }
+    .btn-contact {
+      background: var(--aqua);
+      color: var(--sky);
+      border: none;
+      border-radius: 8px;
+      padding: 0.95rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      width: 100%;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .btn-contact:hover { background: #00d4f8; transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #060e1c;
+      color: rgba(248,250,252,0.4);
+      padding: 2.5rem 0;
+      font-size: 0.85rem;
+    }
+    footer .brand {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      color: var(--white);
+      font-size: 1.3rem;
+      margin-bottom: 0.3rem;
+    }
+    footer .brand span { color: var(--aqua); }
+    .social-links a {
+      color: rgba(248,250,252,0.4);
+      font-size: 1.2rem;
+      margin-left: 1rem;
+      transition: color 0.3s;
+      text-decoration: none;
+    }
+    .social-links a:hover { color: var(--aqua); }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">Horizon<span>s</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navTravel">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navTravel">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#destinations">Destinations</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tours">Tours</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8">
+          <span class="hero-tag">✈ Curated Travel Experiences</span>
+          <h1>The World Is<br/><span>Your Canvas.</span></h1>
+          <p class="lead">We craft journeys that go beyond sightseeing — immersive, meaningful, and unforgettable. Where do you want to go?</p>
+          <div>
+            <a href="#destinations" class="btn btn-horizon">Explore Destinations</a>
+            <a href="#tours" class="btn btn-outline-horizon">View Tour Packages</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTINATIONS -->
+  <section id="destinations">
+    <div class="container">
+      <div class="row align-items-end mb-5">
+        <div class="col-md-7">
+          <p class="section-tag">Where To Next</p>
+          <h2 class="section-title">Featured Destinations</h2>
+          <p class="section-sub">Hand-picked locations our travellers fall in love with, year after year.</p>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="dest-card card">
+            <div class="dest-card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1503917988258-f87a78e3c995?w=600&q=80" alt="Santorini"/>
+              <span class="dest-country">🇬🇷 Greece</span>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Santorini</h5>
+              <p class="card-text">Cliffside villages, volcanic beaches, and sunsets that redefine beautiful. The quintessential Greek island escape.</p>
+              <a href="#" class="btn-learn">Learn More <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="dest-card card">
+            <div class="dest-card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80" alt="Kyoto"/>
+              <span class="dest-country">🇯🇵 Japan</span>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Kyoto</h5>
+              <p class="card-text">Ancient temples, bamboo groves, and a tea culture that slows the world down. Japan's soul lives here.</p>
+              <a href="#" class="btn-learn">Learn More <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="dest-card card">
+            <div class="dest-card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&q=80" alt="Patagonia"/>
+              <span class="dest-country">🇦🇷 Argentina</span>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Patagonia</h5>
+              <p class="card-text">At the end of the world, nature is louder than anywhere else. Glaciers, peaks, and endless open sky.</p>
+              <a href="#" class="btn-learn">Learn More <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOURS -->
+  <section id="tours">
+    <div class="container">
+      <div class="row align-items-end mb-5">
+        <div class="col-md-7">
+          <p class="section-tag">Tour Packages</p>
+          <h2 class="section-title">Find Your Perfect Trip</h2>
+          <p class="section-sub">All-inclusive packages designed for every kind of traveller.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-lg-8">
+          <div class="accordion" id="toursAccordion">
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#tour1">
+                  🌊 Mediterranean Discovery — 12 Days
+                </button>
+              </h2>
+              <div id="tour1" class="accordion-collapse collapse show" data-bs-parent="#toursAccordion">
+                <div class="accordion-body">
+                  Island-hop through Greece, Croatia, and Malta aboard a luxury yacht. Daily guided excursions, all meals, and premium transfers included. Best for couples and small groups seeking culture and coastline.
+                  <div class="tour-meta">
+                    <span><i class="bi bi-people-fill"></i> Max 12 Guests</span>
+                    <span><i class="bi bi-currency-dollar"></i> From $4,200/person</span>
+                    <span><i class="bi bi-calendar3"></i> Year-Round</span>
+                  </div>
+                  <a href="#contact" class="view-details">View Details & Book →</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tour2">
+                  🏔 Himalayan Trek — 18 Days
+                </button>
+              </h2>
+              <div id="tour2" class="accordion-collapse collapse" data-bs-parent="#toursAccordion">
+                <div class="accordion-body">
+                  A guided trek through Nepal's Annapurna Circuit, with acclimatisation stops in Kathmandu and Pokhara. Expert mountain guides, teahouse accommodation, and full safety briefings included.
+                  <div class="tour-meta">
+                    <span><i class="bi bi-people-fill"></i> Max 8 Guests</span>
+                    <span><i class="bi bi-currency-dollar"></i> From $3,100/person</span>
+                    <span><i class="bi bi-calendar3"></i> Oct – May</span>
+                  </div>
+                  <a href="#contact" class="view-details">View Details & Book →</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tour3">
+                  🦁 East Africa Safari — 10 Days
+                </button>
+              </h2>
+              <div id="tour3" class="accordion-collapse collapse" data-bs-parent="#toursAccordion">
+                <div class="accordion-body">
+                  Witness the Great Migration across the Serengeti and Masai Mara. Luxury tented camps, twice-daily game drives, and a Zanzibar beach extension available. Photography guides on request.
+                  <div class="tour-meta">
+                    <span><i class="bi bi-people-fill"></i> Max 6 Guests</span>
+                    <span><i class="bi bi-currency-dollar"></i> From $5,800/person</span>
+                    <span><i class="bi bi-calendar3"></i> Jun – Sep</span>
+                  </div>
+                  <a href="#contact" class="view-details">View Details & Book →</a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <div class="row g-5">
+          <div class="col-lg-5">
+            <p class="section-tag">Start Planning</p>
+            <h2 class="section-title">Let's Build Your Trip</h2>
+            <p style="color:rgba(248,250,252,0.6); line-height:1.9; margin-top:1rem; font-size:0.95rem;">
+              Tell us where you want to go and we'll put together a personalised itinerary. No obligations — just great ideas.
+            </p>
+            <div class="mt-4" style="color:rgba(248,250,252,0.45); font-size:0.85rem; line-height:2;">
+              <div><i class="bi bi-envelope me-2" style="color:var(--aqua)"></i> hello@horizons.travel</div>
+              <div><i class="bi bi-telephone me-2" style="color:var(--aqua)"></i> +234 800 HORIZONS</div>
+              <div><i class="bi bi-geo-alt me-2" style="color:var(--aqua)"></i> Lagos, Nigeria</div>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-control" placeholder="Your name"/>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-control" placeholder="your@email.com"/>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Destination of Interest</label>
+                <select class="form-select">
+                  <option value="">Select a destination…</option>
+                  <option>Santorini, Greece</option>
+                  <option>Kyoto, Japan</option>
+                  <option>Patagonia, Argentina</option>
+                  <option>East Africa Safari</option>
+                  <option>Himalayan Trek</option>
+                  <option>Somewhere else — I'll explain!</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Tell Us About Your Trip</label>
+                <textarea class="form-control" rows="4" placeholder="Travel dates, group size, budget, dream activities…"></textarea>
+              </div>
+              <div class="col-12">
+                <button class="btn btn-contact">Send My Enquiry →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6 mb-3 mb-md-0">
+          <div class="brand">Horizon<span>s</span></div>
+          <div>&copy; 2026 Horizons Travel Agency. All rights reserved.</div>
+        </div>
+        <div class="col-md-6 text-md-end social-links">
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
